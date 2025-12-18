@@ -1,0 +1,71 @@
+{
+	"$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+	"blocks": [
+		{
+			"alignment": "left",
+			"segments": [
+				{
+					"style": "plain",
+					"type": "os",
+					"foreground": "magenta",
+					"template": "{{ if .WSL }}WSL{{ end }} "
+				},
+				{
+					"style": "plain",
+					"type": "shell",
+					"foreground": "blue",
+					"template": " {{ .Name }}"
+				},
+				{
+					"style": "plain",
+					"type": "session",
+					"template": " <yellow> {{ .UserName }}</><white>@</><green>{{ .HostName }}</>"
+				},
+				{
+					"style": "plain",
+					"type": "path",
+					"foreground": "magenta",
+					"template": "  {{ .Path }}",
+					"properties": {
+						"style": "full"
+					}
+				},
+				{
+					"type": "git",
+					"style": "plain",
+					"foreground": "blue",
+					"template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }}  {{ .StashCount }}{{ end }}",
+					"properties": {
+						"fetch_status": true,
+						"branch_icon": " "
+					}
+				},
+				{
+					"type": "python",
+					"style": "plain",
+					"foreground": "yellow",
+					"template": "  {{ .Venv }}",
+					"properties": {
+						"fetch_virtual_env": true
+					}
+				}
+			],
+			"type": "prompt",
+			"newline": true
+		},
+		{
+			"segments": [
+				{
+					"type": "text",
+					"style": "plain",
+					"template": ""
+				}
+			],
+			"type": "prompt",
+			"newline": true,
+			"alignment": "left"
+		}
+	],
+	"final_space": true,
+	"version": 3
+}
