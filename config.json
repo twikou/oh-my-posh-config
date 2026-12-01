@@ -1,59 +1,66 @@
 {
-  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
-  "final_space": true,
-  "version": 4,
-  "blocks": [
-    {
-      "type": "prompt",
-      "alignment": "left",
-      "segments": [
-        {
-          "type": "os",
-          "style": "plain"
-        },
-        {
-          "type": "shell",
-          "style": "plain"
-        },
-        {
-          "type": "root",
-          "style": "plain"
-        },
-        {
-          "type": "session",
-          "style": "plain"
-        },
-        {
-          "type": "path",
-          "style": "plain"
-        },
-        {
-          "type": "git",
-          "style": "plain"
-        }
-      ]
-    },
-    {
-      "type": "prompt",
-      "alignment": "right",
-      "segments": [
-        {
-          "type": "time",
-          "style": "plain"
-        }
-      ]
-    },
-    {
-      "type": "prompt",
-      "alignment": "left",
-      "segments": [
-        {
-          "type": "text",
-          "style": "plain",
-          "template": ""
-        }
-      ],
-      "newline": true
-    }
-  ]
+	"$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+	"version": 3,
+	"final_space": true,
+	"blocks": [
+		{
+			"type": "prompt",
+			"alignment": "left",
+			"segments": [
+				{
+					"type": "session",
+					"style": "plain",
+					"foreground": "yellow",
+					"template": " {{ .UserName }}"
+				},
+				{
+					"type": "root",
+					"style": "plain",
+					"foreground": "red",
+					"template": " "
+				},
+				{
+					"type": "shell",
+					"style": "plain",
+					"foreground": "cyan",
+					"template": "   {{ .Name }}"
+				},
+				{
+					"type": "path",
+					"style": "plain",
+					"foreground": "blue",
+					"template": "   {{ .Path }}",
+					"options": {
+						"style": "folder"
+					}
+				},
+				{
+					"type": "git",
+					"style": "plain",
+					"foreground": "green",
+					"template": "  {{ .HEAD }}{{ $a := add .Working.Added .Staging.Added }}{{ $m := add .Working.Modified .Staging.Modified }}{{ $d := add .Working.Deleted .Staging.Deleted }}{{ if gt $a 0 }} <lightGreen>\uf457 {{ $a }}</>{{ end }}{{ if gt $m 0 }} <yellow>\uf459 {{ $m }}</>{{ end }}{{ if gt $d 0 }} <red>\uf458 {{ $d }}</>{{ end }}{{ if gt .Working.Untracked 0 }} <magenta>\uf420 {{ .Working.Untracked }}</>{{ end }}",
+					"options": {
+						"fetch_status": true,
+						"branch_icon": " "
+					}
+				}
+			]
+		},
+		{
+			"type": "prompt",
+			"alignment": "left",
+			"newline": true,
+			"segments": [
+				{
+					"type": "text",
+					"style": "plain",
+					"foreground": "magenta",
+					"foreground_templates": [
+						"{{ if gt .Code 0 }}red{{ end }}"
+					],
+					"template": "❯"
+				}
+			]
+		}
+	]
 }
